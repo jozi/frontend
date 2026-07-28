@@ -58,6 +58,11 @@ export interface DashboardData {
   stats: Stats;
   totalStoredChats: number;
   unanalyzedChats: number;
+  // بک‌اند این دو را در همان پاسخِ /api/dashboard می‌فرستد (main.py) و page.tsx
+  // هم می‌خواندشان، ولی تایپ عقب مانده بود و `next build` را می‌شکست. چون
+  // `next dev` تایپ‌چک نمی‌کند، از اوت ۲۰۲۵ بی‌سروصدا مانده بود.
+  totalFlagged: number;
+  alreadyAnalyzed: number;
   results: AnalysisResult[];
   currentPage: number;
   totalPages: number;
