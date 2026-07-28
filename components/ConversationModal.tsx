@@ -141,10 +141,12 @@ export default function ConversationModal({ storedChatId, onClose }: Conversatio
               )}
               
               {/* Flagged Messages Summary */}
-              {conversation.analysis?.flagged_message_ids?.length > 0 && (
+              {/* `?.length > 0` زیرِ strictNullChecks خطاست: undefined با عدد
+                  مقایسه نمی‌شود. با ?? 0 هم گاردِ رندر حفظ می‌شود هم تایپ. */}
+              {(conversation.analysis?.flagged_message_ids?.length ?? 0) > 0 && (
                 <div className="bg-red-50 border border-red-200 rounded-lg p-3 mx-2">
                   <p className="text-sm font-semibold text-red-700 mb-2">
-                    🚨 هوش مصنوعی {conversation.analysis.flagged_message_ids.length} پیام مشکوک پیدا کرد
+                    🚨 هوش مصنوعی {conversation.analysis?.flagged_message_ids?.length} پیام مشکوک پیدا کرد
                   </p>
                   <div className="text-xs text-gray-600">
                     پیام‌های مشکوک با رنگ قرمز مشخص شده‌اند

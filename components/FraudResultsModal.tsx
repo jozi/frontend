@@ -21,11 +21,19 @@ interface FraudResultsModalProps {
   results: {
     status: string;
     message: string;
+    // کلیدها از خروجیِ واقعیِ بک‌اند گرفته شده‌اند (fraud_detection_parallel.py
+    // و fraud_detection_v2.py). `analyzed` هرگز فرستاده نمی‌شد و بقیه در تایپ
+    // نبودند. مسیرِ زودبازگشتِ «چیزی برای تحلیل نیست» فقط بخشی از این کلیدها را
+    // دارد، پس آن‌ها اختیاری‌اند.
     stats: {
       total_reports: number;
-      analyzed: number;
       fraud_detected: number;
       detection_rate: number;
+      analyzed_in_this_batch?: number;
+      total_analyzed_so_far?: number;
+      analyzed_range?: string;
+      remaining?: number;
+      processing_speed?: string;
     };
     fraud_cases: FraudCase[];
   } | null;
