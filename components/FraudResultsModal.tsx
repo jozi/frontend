@@ -70,7 +70,9 @@ export default function FraudResultsModal({ isOpen, onClose, results }: FraudRes
             </div>
             <div className="bg-white rounded-lg p-4 text-center">
               <div className="text-3xl font-bold text-blue-600">
-                {results.stats.analyzed_in_this_batch || results.stats.analyzed || 0}
+                {/* فال‌بکِ `analyzed` حذف شد: هیچ مسیری در بک‌اند چنین کلیدی
+                    نمی‌فرستد (grep روی backend/app) — کدِ مرده بود. */}
+                {results.stats.analyzed_in_this_batch || 0}
               </div>
               <div className="text-sm text-gray-600 mt-1">تحلیل شده در این دسته</div>
             </div>
