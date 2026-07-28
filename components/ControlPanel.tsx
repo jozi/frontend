@@ -65,7 +65,7 @@ export default function ControlPanel({
       <div className="mb-4 p-3 bg-blue-50 rounded-lg text-sm">
         <div className="flex items-center gap-4">
           <span className="font-medium">📊 پایگاه داده‌ها:</span>
-          <span className="text-blue-700">🗄️ Raw Chats (3.6M پیام از 7 روز)</span>
+          <span className="text-blue-700">🗄️ Raw Chats (7.5M پیام از 7 روز)</span>
           <span className="text-green-700">✅ Analysis DB ({totalStoredChats} پیام تحلیل شده)</span>
         </div>
       </div>
