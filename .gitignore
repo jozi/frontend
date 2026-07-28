@@ -40,3 +40,8 @@ next-env.d.ts
 *.db
 *.sqlite
 *.sqlite3
+# هر مشتقِ .env (بکاپ، نسخهٔ محیطی) رمز دارد و نباید کامیت شود؛
+# فقط قالبِ .env.example استثناست. (goal #1306)
+.env
+.env.*
+!.env.example
